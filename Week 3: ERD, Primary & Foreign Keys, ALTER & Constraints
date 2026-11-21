@@ -1,0 +1,55 @@
+
+--Creating Customers table
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY,
+    CustomerName VARCHAR(100),
+    City VARCHAR(50)
+);
+
+--Creating Orders table
+-- Create the Orders table
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY,
+    OrderDate DATE,
+    CustomerID INT FOREIGN KEY
+        REFERENCES Customers(CustomerID),
+    OrderAmount DECIMAL(10, 2)
+);
+
+-- Insert customers first
+INSERT INTO Customers (CustomerID, CustomerName, City)
+VALUES
+   (1, 'John', 'Lagos'),
+   (2, 'Mary', 'Abuja'),
+    (4, 'Adebayo', 'Oyo');
+
+-- Insert orders
+INSERT INTO Orders (OrderID, OrderDate, CustomerID, OrderAmount)
+VALUES
+    (106, '2026-11-01', 4, 50000.00),
+    (102, '2026-11-02', 2, 75000.00),
+    (103, '2026-11-03', 1, 30000.00);
+
+    select * from customers
+    
+    --show all sales 
+    select * from orders
+
+    --deleting cusotmer record
+    delete from Customers where CustomerID =1
+
+    --ma
+    update customers
+    set city ='ogun',customername ='damilare'
+    where customerid =1
+
+    select * from customers
+    drop table Customers
+    drop table orders
+
+    --alter and drop constraint
+    alter table customers
+    drop constraint [PK__Customer__A4AE64B861E1B3FF]
+
+    alter table orders
+    drop constraint [FK__Orders__Customer__300424B4]
