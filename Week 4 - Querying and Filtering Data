@@ -1,0 +1,85 @@
+elect * from Customers
+
+-- SELECT: view all customers.
+SELECT * FROM dbo.OrderDetails
+ORDER BY unitprice desc, orderid;
+
+
+-- Distinct
+SELECT DISTINCT StateProvince,CustomerType
+FROM dbo.Customers
+ORDER BY StateProvince desc, CustomerType;
+
+-- Select specific columns and use aliases.
+SELECT
+    CustomerID ID,
+    CustomerName Customer,
+    City,
+    StateProvince AS State
+   
+FROM dbo.Customers;
+
+select * from OrderDetails
+--  TOp 5 perfoming customer
+SELECT top 5 * 
+FROM dbo.OrderDetails
+order by UnitPrice desc
+
+--bottom 5 performing customer
+
+SELECT top 5 * 
+FROM dbo.OrderDetails
+order by UnitPrice
+
+-- WHERE, comparison operators, AND, OR.
+SELECT ProductName, UnitPrice, UnitsInStock
+FROM dbo.Products
+WHERE UnitPrice < 50000 AND UnitsInStock < 30;
+
+SELECT ProductName, UnitPrice, UnitsInStock
+FROM dbo.Products
+WHERE UnitPrice < 50000 or UnitsInStock < 30
+
+
+---- TOP and ORDER BY.
+SELECT TOP (5) ProductName, UnitPrice
+FROM dbo.Products
+ORDER BY UnitPrice DESC;
+
+-- BETWEEN, IN, LIKE.
+SELECT ProductName, UnitPrice, UnitsInStock
+FROM dbo.Products
+WHERE UnitsInStock between 1 and 12;
+
+SELECT CustomerName, City, CustomerType
+FROM dbo.Customers
+WHERE StateProvince IN ('FCT', 'Lagos', 'Oyo') and CustomerName ='amina yusuf';
+
+SELECT CustomerName, City, CustomerType
+FROM dbo.Customers
+WHERE StateProvince = 'FCT' or StateProvince = 'lagos' or StateProvince = 'oyo'
+
+--customer name that started with A
+SELECT CustomerName, Email
+FROM dbo.Customers
+WHERE CustomerName LIKE 'A%';
+
+--customer name that ended with f
+SELECT CustomerName, Email
+FROM dbo.Customers
+WHERE CustomerName LIKE '%f';
+
+--customer name that contained with A
+SELECT CustomerName, Email
+FROM dbo.Customers
+WHERE CustomerName LIKE '%z%'; 
+
+--customer name that start with z and end with o
+SELECT CustomerName, Email
+FROM dbo.Customers
+WHERE CustomerName LIKE 'z%o';
+
+-- NULL handling.
+SELECT OrderID, EmployeeID
+FROM dbo.Orders
+WHERE EmployeeID IS NULL;
