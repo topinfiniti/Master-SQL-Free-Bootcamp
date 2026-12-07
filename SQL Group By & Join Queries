@@ -1,0 +1,83 @@
+/*=============================================================================
+GROUP BY & HAVING
+=============================================================================*/
+
+--Getting total number of customers, emails and states
+SELECT 
+    COUNT(*) AS TotalCustomers,
+    COUNT(Email) AS CustomersWithEmail,
+    COUNT(DISTINCT StateProvince) AS StatesRepresented
+FROM dbo.Customers;
+GO
+
+--calculating total productcount, avgprice, minimum price and max price
+SELECT
+    CategoryID,
+    COUNT(*) AS ProductCount,
+    AVG(UnitPrice) AS AveragePrice,
+    MIN(UnitPrice) AS MinimumPrice,
+    MAX(UnitPrice) AS MaximumPrice
+FROM dbo.Products
+GROUP BY CategoryID;
+GO
+
+
+SELECT
+    CustomerType,
+    COUNT(*) AS CustomerCount
+FROM dbo.Customers
+GROUP BY CustomerType
+HAVING COUNT(*) > 3;
+GO
+
+/*=============================================================================
+JOINS
+=============================================================================*/
+
+-- INNER JOIN: products and category names.
+SELECT p.CategoryID, p.ProductID, p.ProductName, c.CategoryName, p.UnitPrice
+FROM dbo.Products AS p
+INNER JOIN dbo.Categories AS c ON p.CategoryID = c.CategoryID;
+GO
+
+-- LEFT JOIN: all customers, including customers with no orders.
+SELECT
+    c.CustomerID,
+    c.CustomerName,
+    o.OrderID,
+    o.OrderDate
+FROM dbo.Customers AS c
+LEFT JOIN dbo.Orders AS o ON c.CustomerID = o.CustomerID
+ORDER BY c.CustomerID, o.OrderDate;
+GO
+
+-- RIGHT JOIN: all categories, including any without products.
+SELECT c.CategoryName, p.ProductName
+FROM dbo.Products AS p
+RIGHT JOIN dbo.Categories AS c ON p.CategoryID = c.CategoryID
+ORDER BY c.CategoryName;
+GO
+
+-- FULL OUTER JOIN: demonstrate all rows from both sides.
+SELECT c.CategoryName, p.ProductName
+FROM dbo.Categories AS c
+FULL OUTER JOIN dbo.Products AS p ON c.CategoryID = p.CategoryID;
+GO
+
+-- Multi-table join: order lines with customer, product, and category.
+SELECT
+    o.OrderID,
+    o.OrderDate,
+    c.CustomerName,
+    p.ProductName,
+    cat.CategoryName,
+    od.Quantity,
+    od.UnitPrice,
+    od.DiscountPct,
+    CAST(od.Quantity * od.UnitPrice * (1 - od.DiscountPct / 100.0) AS DECIMAL(14,2)) AS NetLineSales
+FROM dbo.Orders AS o
+JOIN dbo.Customers AS c ON o.CustomerID = c.CustomerID
+JOIN dbo.OrderDetails AS od ON o.OrderID = od.OrderID
+JOIN dbo.Products AS p ON od.ProductID = p.ProductID
+JOIN dbo.Categories AS cat ON p.CategoryID = cat.CategoryID
+ORDER BY o.OrderID;
